@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MISIÓN 20K EN 2 MESES</title>
+<meta name="description" content="20.000€ de facturación en 2 meses, empezando con 0€. Del 17 de diciembre al 17 de febrero. Síguelo en directo en YouTube e Instagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#E3120B; --black:#0A0A0A; --white:#FFFFFF; --grey:#9A9A9A;
+  --line:rgba(255,255,255,.12); --soft:rgba(255,255,255,.04);
+  --glow:0 0 24px rgba(227,18,11,.65);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:Inter,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1180px,90vw);margin:0 auto}
+.label{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey)}
+.mono{font-family:'JetBrains Mono',monospace;font-weight:500}
+.serif{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em}
+.red{color:var(--red);text-shadow:var(--glow)}
+h1,h2,h3{font-weight:900;letter-spacing:-.04em;line-height:.9;text-transform:uppercase}
+section{padding:130px 0;position:relative}
+p.lead{font-size:clamp(18px,1.6vw,21px);color:var(--grey);max-width:620px}
+p.lead b{color:var(--white);font-weight:700}
+
+/* barra de scroll */
+#scrollbar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);box-shadow:var(--glow);z-index:100}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:18px 0;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(10,10,10,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:900;letter-spacing:-.03em;font-size:18px}
+.brand span{color:var(--red)}
+.navlinks{display:flex;gap:10px}
+.chip{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.1em;padding:9px 14px;border:1px solid var(--line);border-radius:100px;transition:.25s}
+.chip:hover{border-color:var(--white);background:var(--white);color:var(--black)}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:18px 28px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;font-size:15px;border-radius:100px;transition:transform .2s,background .25s,color .25s,box-shadow .25s;will-change:transform}
+.btn-white{background:var(--white);color:var(--black)}
+.btn-white:hover{background:var(--red);color:var(--white);box-shadow:var(--glow)}
+.btn-ghost{border:1px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{background:var(--white);color:var(--black)}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translateX(4px)}
+
+/* HERO */
+.hero{min-height:100vh;padding:130px 0 60px;display:flex;align-items:center;
+  background:radial-gradient(ellipse 60% 50% at 75% 40%,rgba(227,18,11,.10),transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+.live{display:inline-flex;align-items:center;gap:10px;margin-bottom:28px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:var(--glow);animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+.title .t-small{display:block;font-size:clamp(42px,6vw,84px)}
+.title .t-huge{display:block;font-size:clamp(150px,21vw,300px);line-height:.8;margin:6px 0 4px -0.04em}
+.title .t-accent{display:block;font-size:clamp(40px,5.4vw,76px);line-height:1}
+.title .ln{display:block;overflow:hidden}
+.title .ln > span{display:inline-block;transform:translateY(105%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+.title .ln:nth-child(2) > span{animation-delay:.12s}
+.title .ln:nth-child(3) > span{animation-delay:.24s}
+@keyframes up{to{transform:none}}
+.hero .lead{margin-top:28px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+
+.photo{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:347/503;max-width:420px;justify-self:end;width:100%;
+  opacity:0;transform:scale(1.04);animation:photoIn 1.2s .3s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes photoIn{to{opacity:1;transform:none}}
+.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.25) brightness(.82);display:block;transition:transform 1.2s}
+.photo:hover img{transform:scale(1.04)}
+.photo::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(ellipse 80% 70% at 50% 40%,transparent 45%,rgba(10,10,10,.85) 100%),
+  linear-gradient(to top,rgba(10,10,10,.95),transparent 40%)}
+.photo figcaption{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end}
+.photo figcaption b{font-weight:900;font-size:22px;letter-spacing:-.03em;line-height:1;text-transform:uppercase}
+
+/* CONTADOR */
+.counter{margin-top:80px;border:1px solid var(--line);border-radius:6px;padding:clamp(24px,4vw,44px);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
+.c-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.money{font-weight:900;letter-spacing:-.05em;line-height:.85;font-size:clamp(72px,11vw,150px)}
+.money small{font-size:.45em;color:var(--grey);letter-spacing:-.02em}
+.goal{text-align:right}
+.goal .g{font-weight:900;font-size:clamp(32px,4vw,52px);letter-spacing:-.04em;line-height:1}
+.bar{position:relative;height:18px;border-radius:100px;background:rgba(255,255,255,.08);margin:26px 0 10px;overflow:visible}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:100px;background:var(--red);box-shadow:var(--glow);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.bar .timemark{position:absolute;top:-8px;bottom:-8px;width:2px;background:var(--white);transition:left 1.6s cubic-bezier(.2,.8,.2,1)}
+.bar .timemark::after{content:attr(data-l);position:absolute;top:-22px;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.12em;color:var(--white)}
+.bar-legend{display:flex;justify-content:space-between}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-top:34px}
+.stats > div{background:var(--black);padding:20px 22px}
+.stat{font-family:'JetBrains Mono';font-weight:500;font-size:clamp(20px,2.2vw,28px);margin-top:6px;letter-spacing:-.02em}
+.status{margin-top:22px;font-weight:700;font-size:17px;display:flex;gap:10px;align-items:center}
+.days{display:grid;grid-template-columns:repeat(21,1fr);gap:5px;margin-top:30px}
+.days i{aspect-ratio:1;border-radius:2px;border:1px solid rgba(255,255,255,.16);transition:background .3s,transform .2s;position:relative}
+.days i:hover{transform:scale(1.25);z-index:2}
+.days i.past{background:var(--white);border-color:var(--white)}
+.days i.today{background:var(--red);border-color:var(--red);box-shadow:var(--glow);animation:pulse 1.4s infinite}
+.days-legend{display:flex;justify-content:space-between;margin-top:10px}
+.update{margin-top:18px}
+
+/* MARQUEE */
+.marquee{background:var(--red);overflow:hidden;padding:20px 0;transform:rotate(-1.5deg);margin:20px -2vw;white-space:nowrap}
+.marquee .track{display:inline-flex;animation:scroll 22s linear infinite}
+.marquee span{font-weight:900;font-size:clamp(28px,4vw,52px);letter-spacing:-.04em;text-transform:uppercase;padding-right:40px}
+.marquee span em{font-family:'Playfair Display';font-weight:400;font-style:italic;text-transform:none}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* MANIFIESTO */
+.manifesto h2{font-size:clamp(44px,7vw,104px)}
+.manifesto h2 .sm{display:block;font-size:.42em;letter-spacing:-.03em;color:var(--grey);margin-bottom:12px}
+.secret{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;margin-top:100px;align-items:start}
+.secret h3{font-size:clamp(34px,4vw,56px)}
+.secret .lead{margin-top:22px}
+.steps{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.step{background:var(--black);padding:28px 30px;display:grid;grid-template-columns:60px 1fr;gap:16px;transition:background .3s}
+.step:hover{background:#141414}
+.step .n{font-family:'JetBrains Mono';color:var(--grey);font-size:14px;padding-top:6px}
+.step h4{font-weight:900;font-size:30px;letter-spacing:-.04em;text-transform:uppercase;line-height:1}
+.step p{color:var(--grey);margin-top:8px}
+.step:hover h4{color:var(--red);text-shadow:var(--glow)}
+.believe{text-align:center;margin-top:130px}
+.believe h2{font-size:clamp(64px,12vw,190px);line-height:.85}
+
+/* LÍMITES */
+.limits{background:var(--white);color:var(--black)}
+.limits .label{color:#6b6b6b}
+.limits h2{font-size:clamp(54px,9vw,140px)}
+.limits h2 .r{color:var(--red)}
+.limits .lead{color:#444}
+.limits .lead b{color:var(--black)}
+.series{margin-top:70px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.series h3{font-size:clamp(34px,4.2vw,60px)}
+.series h3 u{text-decoration:none;background:linear-gradient(var(--red),var(--red)) 0 92%/100% 8px no-repeat}
+.gains{list-style:none;margin-top:30px;display:grid;gap:18px}
+.gains li{display:grid;grid-template-columns:34px 1fr;gap:12px;font-size:18px;line-height:1.45}
+.gains li b{font-weight:900}
+.gains .k{font-family:'JetBrains Mono';color:var(--red);font-size:14px;padding-top:4px}
+.flipper .label{margin-bottom:16px;display:flex;justify-content:space-between}
+.beliefs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.belief{position:relative;height:128px;perspective:900px;text-align:left}
+.belief .in{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.belief.on .in{transform:rotateY(180deg)}
+.belief .f,.belief .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:6px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.belief .f{background:var(--black);color:var(--white)}
+.belief .f p{font-weight:700;font-size:17px;line-height:1.2}
+.belief .f p::before{content:"“"}
+.belief .f p::after{content:"”"}
+.belief .f .label{color:var(--grey);margin:0}
+.belief .b{background:var(--red);color:var(--white);transform:rotateY(180deg)}
+.belief .b p{font-weight:900;font-size:17px;line-height:1.15;text-transform:uppercase;letter-spacing:-.02em}
+.belief .b .label{color:rgba(255,255,255,.8);margin:0}
+.belief:hover .f{outline:2px solid var(--red)}
+.flip-done{margin-top:16px;font-weight:900;font-size:20px;letter-spacing:-.02em;min-height:30px;text-transform:uppercase}
+
+/* DÓNDE */
+.where h2{font-size:clamp(48px,7vw,110px)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:60px}
+.card{border:1px solid var(--line);border-radius:6px;padding:clamp(26px,3.5vw,42px);display:flex;flex-direction:column;gap:18px;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent);transition:border-color .3s,transform .3s}
+.card:hover{border-color:rgba(255,255,255,.5);transform:translateY(-4px)}
+.card h3{font-size:clamp(46px,5.5vw,78px)}
+.freq{display:flex;align-items:baseline;gap:10px}
+.freq b{font-weight:900;font-size:56px;letter-spacing:-.05em;line-height:1}
+.card p{color:var(--grey);font-size:17px}
+.card p b{color:var(--white)}
+.card .tip{border-left:2px solid var(--red);padding-left:14px;color:var(--white);font-size:16px}
+.card .btn{align-self:flex-start;margin-top:auto}
+.rhythm{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.rhythm i{font-style:normal;font-family:'JetBrains Mono';font-size:11px;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:3px;color:var(--grey)}
+.rhythm i.on{background:var(--white);color:var(--black);border-color:var(--white)}
+
+/* NORMAS */
+.rules h2{font-size:clamp(60px,10vw,150px)}
+.rulelist{margin-top:60px;border-top:1px solid var(--line)}
+.rule{display:grid;grid-template-columns:90px 1fr auto;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);transition:padding .3s}
+.rule:hover{padding-left:14px}
+.rule .n{font-family:'JetBrains Mono';color:var(--grey);font-size:15px}
+.rule h4{font-weight:900;font-size:clamp(24px,3.2vw,44px);letter-spacing:-.04em;line-height:.95;text-transform:uppercase;transition:color .25s}
+.rule p{color:var(--grey);margin-top:8px;font-size:16px}
+.rule .x{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.14em;color:var(--grey);border:1px solid var(--line);border-radius:100px;padding:8px 12px;white-space:nowrap}
+.rule:hover h4{color:var(--red);text-shadow:var(--glow)}
+
+/* MIENTRAS */
+.while h2{font-size:clamp(44px,6.5vw,96px)}
+.pillars{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:60px}
+.pillar{grid-column:span 2;border:1px solid var(--line);border-radius:6px;padding:32px;display:flex;flex-direction:column;gap:14px;min-height:300px}
+.pillar .big{font-weight:900;font-size:clamp(34px,3.4vw,48px);letter-spacing:-.04em;line-height:.92;text-transform:uppercase}
+.pillar p{color:var(--grey)}
+.pillar.wide{grid-column:span 3;min-height:220px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:auto}
+.week i{font-style:normal;aspect-ratio:1;border-radius:3px;display:grid;place-items:center;font-family:'JetBrains Mono';font-size:11px;border:1px solid var(--line);color:var(--grey)}
+.week i.f{background:var(--white);color:var(--black);border-color:var(--white)}
+.week i.bx{background:var(--red);color:var(--white);border-color:var(--red);box-shadow:var(--glow)}
+.week-legend{display:flex;gap:16px;flex-wrap:wrap}
+.week-legend span{display:flex;align-items:center;gap:6px}
+.week-legend span::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--white)}
+.week-legend span.bx::before{background:var(--red)}
+
+/* ENCUESTA */
+.poll{text-align:center;background:radial-gradient(ellipse 50% 60% at 50% 50%,rgba(227,18,11,.14),transparent 70%)}
+.poll h2{font-size:clamp(56px,10vw,160px)}
+.poll-btns{display:flex;justify-content:center;gap:16px;margin-top:50px}
+.vote{width:min(240px,40vw);padding:30px 0;border-radius:6px;font-weight:900;font-size:clamp(40px,6vw,72px);letter-spacing:-.05em;border:2px solid var(--white);transition:.25s}
+.vote:hover{transform:translateY(-4px)}
+.vote.yes:hover,.vote.yes.sel{background:var(--red);border-color:var(--red);box-shadow:var(--glow)}
+.vote.no:hover,.vote.no.sel{background:var(--white);color:var(--black)}
+.poll-res{margin:40px auto 0;max-width:640px;min-height:120px}
+.poll-res h3{font-size:clamp(28px,3.6vw,44px)}
+.poll-res p{color:var(--grey);margin-top:12px;font-size:18px}
+
+/* FINAL */
+.final{padding:150px 0 120px;text-align:center}
+.final h2{font-size:clamp(56px,10vw,160px)}
+.final .hero-ctas{justify-content:center}
+footer{border-top:1px solid var(--line);padding:30px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* aparición al hacer scroll */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+@media (max-width:900px){
+  section{padding:90px 0}
+  .hero-grid,.secret,.series,.cards{grid-template-columns:1fr}
+  .photo{justify-self:start;max-width:340px;grid-row:1}
+  .stats{grid-template-columns:1fr 1fr}
+  .pillars{grid-template-columns:1fr}
+  .pillar,.pillar.wide{grid-column:auto;min-height:0}
+  .rule{grid-template-columns:50px 1fr}
+  .rule .x{display:none}
+  .days{grid-template-columns:repeat(21,1fr);gap:3px}
+  .navlinks .chip:first-child{display:none}
+}
+@media (max-width:520px){
+  .beliefs{grid-template-columns:1fr}
+  .belief{height:110px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.title .ln > span,.photo{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="scrollbar"></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand">MISIÓN <span>20K</span></a>
+    <div class="navlinks">
+      <a class="chip" href="https://www.youtube.com/@DiegoTorresxx/videos" target="_blank" rel="noopener">YOUTUBE</a>
+      <a class="chip" href="https://www.instagram.com/bydiegoxx_/" target="_blank" rel="noopener">INSTAGRAM</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO + CONTADOR ============ -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="live"><span class="dot"></span><span class="label">17 DIC 2026 → 17 FEB 2027 · EN DIRECTO</span></div>
+        <h1 class="title">
+          <span class="ln"><span class="t-small">Misión</span></span>
+          <span class="ln"><span class="t-huge red">20K</span></span>
+          <span class="ln"><span class="t-accent serif">en 2 meses</span></span>
+        </h1>
+        <p class="lead rv">Facturar <b>20.000€ en 63 días</b>, empezando con <b>0€</b> y sin trabajar para nadie. Lo vas a ver todo: cada día, cada fallo y cada euro.</p>
+        <div class="hero-ctas rv d1">
+          <a class="btn btn-white mag" href="https://www.youtube.com/@DiegoTorresxx/videos" target="_blank" rel="noopener">Verlo en YouTube <span class="arr">→</span></a>
+          <a class="btn btn-ghost mag" href="https://www.instagram.com/bydiegoxx_/" target="_blank" rel="noopener">Seguir en Instagram <span class="arr">→</span></a>
+        </div>
+      </div>
+      <figure class="photo">
+        <img src="diego.jpg" alt="Diego, protagonista de la Misión 20K">
+        <figcaption><b>Diego<br>Torres</b><span class="label" style="color:#fff">@bydiegoxx_</span></figcaption>
+      </figure>
+    </div>
+
+    <!-- Contador -->
+    <div class="counter rv" id="contador">
+      <div class="c-head">
+        <div>
+          <p class="label">Facturado hasta hoy</p>
+          <p class="money"><span id="money">0</span><small>€</small></p>
+        </div>
+        <div class="goal">
+          <p class="label">Meta</p>
+          <p class="g">20.000€</p>
+        </div>
+      </div>
+      <div class="bar" id="bar">
+        <div class="fill" id="fill"></div>
+        <div class="timemark" id="timemark" data-l="TIEMPO" style="left:0"></div>
+      </div>
+      <div class="bar-legend"><span class="label" id="pct">0% conseguido</span><span class="label">20.000€</span></div>
+
+      <div class="stats">
+        <div><p class="label" id="clockLabel">Empieza en</p><p class="stat" id="clock">--</p></div>
+        <div><p class="label">Día</p><p class="stat" id="dayNum">0 / 63</p></div>
+        <div><p class="label">Faltan</p><p class="stat" id="left">20.000€</p></div>
+        <div><p class="label">Ritmo necesario</p><p class="stat" id="pace">--</p></div>
+      </div>
+
+      <p class="status" id="status"></p>
+
+      <div class="days" id="days" aria-label="Los 63 días de la misión"></div>
+      <div class="days-legend"><span class="label">17 DIC</span><span class="label">1 ENE</span><span class="label">17 FEB</span></div>
+      <p class="label update" id="update"></p>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Si lo crees, <em>lo creas</em> ·</span><span>0€ invertidos ·</span><span>Prohibido rendirse ·</span><span>20K en 2 meses ·</span>
+    <span>Si lo crees, <em>lo creas</em> ·</span><span>0€ invertidos ·</span><span>Prohibido rendirse ·</span><span>20K en 2 meses ·</span>
+  </div>
+</div>
+
+<!-- ============ MANIFIESTO ============ -->
+<section class="manifesto">
+  <div class="wrap">
+    <p class="label rv">01 · Por qué hago esto</p>
+    <h2 class="rv" style="margin-top:24px"><span class="sm">Os voy a demostrar que</span>la <span class="red">actitud</span> es lo más importante de esta vida.</h2>
+
+    <div class="secret">
+      <div class="rv">
+        <p class="label">Y también os voy a demostrar…</p>
+        <h3 style="margin-top:18px">Si la ley de la atracción <span class="serif">funciona de verdad.</span></h3>
+        <p class="lead">Según <b>El Secreto</b> (Rhonda Byrne), lo que piensas y sientes de forma constante lo atraes a tu vida. Tus pensamientos funcionan como un imán: si te centras en lo que te falta, atraes más falta. Si te centras en lo que quieres como si ya fuera tuyo, empiezas a atraerlo.</p>
+      </div>
+      <div class="steps rv d1">
+        <div class="step"><span class="n">01</span><div><h4>Pide</h4><p>Ten muy claro lo que quieres. Yo lo tengo: 20.000€ antes del 17 de febrero.</p></div></div>
+        <div class="step"><span class="n">02</span><div><h4>Cree</h4><p>Piensa, siente y actúa como si ya lo tuvieras. Sin dudar.</p></div></div>
+        <div class="step"><span class="n">03</span><div><h4>Recibe</h4><p>Siente que ya es tuyo, agradécelo y prepárate para recibirlo.</p></div></div>
+      </div>
+    </div>
+
+    <div class="believe rv">
+      <p class="label">Yo sí que lo sé</p>
+      <h2 style="margin-top:22px">Si lo crees,<br><span class="red">lo creas.</span></h2>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LÍMITES ============ -->
+<section class="limits">
+  <div class="wrap">
+    <p class="label rv">02 · Lo que te llevas tú</p>
+    <h2 class="rv" style="margin-top:24px">Los límites<br>se los pone<br><span class="r">cada uno.</span></h2>
+
+    <div class="series">
+      <div class="rv">
+        <h3><u>Cambia tus creencias limitantes</u> siguiendo esta serie.</h3>
+        <p class="lead" style="margin-top:20px">Esto no va de mí. Va de <b>lo que pasa en tu cabeza</b> cuando ves a alguien hacer lo que tú creías imposible.</p>
+        <ul class="gains">
+          <li><span class="k">→</span><span><b>Vas a ver que se puede empezar con 0€.</b> Sin inversión, sin contactos, con lo que ya tienes en casa.</span></li>
+          <li><span class="k">→</span><span><b>Vas a ver el proceso real,</b> no solo el resultado: los días malos, los errores y cómo se salen.</span></li>
+          <li><span class="k">→</span><span><b>Vas a darte cuenta de qué te frena a ti.</b> Y cuando te das cuenta, deja de frenarte.</span></li>
+        </ul>
+      </div>
+      <div class="flipper rv d1">
+        <p class="label"><span>Toca cada creencia y rómpela</span><span id="flipCount">0/6</span></p>
+        <div class="beliefs" id="beliefs"></div>
+        <p class="flip-done" id="flipDone"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DÓNDE VERLO ============ -->
+<section class="where" id="ver">
+  <div class="wrap">
+    <p class="label rv">03 · Dónde verlo</p>
+    <h2 class="rv" style="margin-top:24px">Síguelo<br><span class="serif">en directo.</span></h2>
+
+    <div class="cards">
+      <article class="card rv">
+        <p class="label">YouTube · La historia completa</p>
+        <h3>YouTube</h3>
+        <div class="freq"><b>1</b><span class="label">vídeo cada 2 días</span></div>
+        <p>Cada vídeo cuenta <b>todo lo que ha pasado en esos dos días</b>: lo que hago, lo que facturo y lo que sale mal. Así no te pierdes <b>ni un solo día</b> de la misión.</p>
+        <div class="rhythm" aria-hidden="true"><i>D1</i><i class="on">D2</i><i>D3</i><i class="on">D4</i><i>D5</i><i class="on">D6</i><i>D7</i><i class="on">D8</i></div>
+        <a class="btn btn-white mag" href="https://www.youtube.com/@DiegoTorresxx/videos" target="_blank" rel="noopener">Suscribirme <span class="arr">→</span></a>
+      </article>
+      <article class="card rv d1">
+        <p class="label">Instagram · Solo reels</p>
+        <h3>Instagram</h3>
+        <div class="freq"><b>1</b><span class="label">reel cada 2 días</span></div>
+        <p>El resumen de YouTube: <b>aprendizajes, éxitos y enseñanzas personales</b> en las que te hablo a ti directamente.</p>
+        <p class="tip">Si eres rápido y controlas tu dopamina, ya lo habrás visto entero en YouTube.</p>
+        <a class="btn btn-ghost mag" href="https://www.instagram.com/bydiegoxx_/" target="_blank" rel="noopener">Seguir @bydiegoxx_ <span class="arr">→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NORMAS ============ -->
+<section class="rules">
+  <div class="wrap">
+    <p class="label rv">04 · Las reglas del juego</p>
+    <h2 class="rv" style="margin-top:24px">Normas</h2>
+    <div class="rulelist">
+      <div class="rule rv"><span class="n">01</span><div><h4>Prohibido trabajar para alguien</h4><p>Todo lo que gane tiene que ser por mi cuenta.</p></div><span class="x">SIN JEFE</span></div>
+      <div class="rule rv"><span class="n">02</span><div><h4>Empezar con 0€ invertidos</h4><p>Solo con lo que ya tengo: ordenador, wifi y cualquier cosa de mi casa.</p></div><span class="x">0€</span></div>
+      <div class="rule rv"><span class="n">03</span><div><h4>Prohibido rendirme</h4><p>Pase lo que pase, hasta el 17 de febrero.</p></div><span class="x">NUNCA</span></div>
+      <div class="rule rv"><span class="n">04</span><div><h4>Cuenta la facturación, no el beneficio</h4><p>Se suma todo lo que entra por ventas.</p></div><span class="x">FACTURACIÓN</span></div>
+      <div class="rule rv"><span class="n">05</span><div><h4>Todo en público</h4><p>Cifras reales, sin maquillar, y con pruebas en los vídeos.</p></div><span class="x">TRANSPARENCIA</span></div>
+      <div class="rule rv"><span class="n">06</span><div><h4>Juego limpio</h4><p>Nada ilegal y sin engañar a nadie para llegar a la meta.</p></div><span class="x">SIN TRAMPAS</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MIENTRAS TANTO ============ -->
+<section class="while">
+  <div class="wrap">
+    <p class="label rv">05 · Sin excusas</p>
+    <h2 class="rv" style="margin-top:24px">Mientras lo consigo,<br><span class="serif">no dejaré de atender:</span></h2>
+    <div class="pillars">
+      <div class="pillar rv">
+        <p class="label">01 · Estudios</p>
+        <p class="big">Mi doble grado</p>
+        <p>Marketing y Emprendimiento. Clases, trabajos y exámenes, como siempre.</p>
+      </div>
+      <div class="pillar rv d1">
+        <p class="label">02 · Personas</p>
+        <p class="big">Mi familia</p>
+        <p>Y en familia entran también mi pareja y mis amigos. Nadie se queda atrás por este reto.</p>
+      </div>
+      <div class="pillar rv d2">
+        <p class="label">03 · Deporte</p>
+        <p class="big">5 entrenos a la semana</p>
+        <div class="week" aria-label="Boxeo 1 día y fuerza 4 días por semana"><i class="f">F</i><i class="f">F</i><i>·</i><i class="f">F</i><i class="f">F</i><i class="bx">B</i><i>·</i></div>
+        <div class="week-legend"><span class="label bx">Boxeo · 1 día</span><span class="label">Fuerza · 4 días</span></div>
+      </div>
+      <div class="pillar wide rv">
+        <p class="label">04 · Aprender</p>
+        <p class="big">Leer y escuchar podcasts</p>
+        <p>No dejo de leer ni de escuchar podcasts para seguir aprendiendo. La cabeza también se entrena.</p>
+      </div>
+      <div class="pillar wide rv d1">
+        <p class="label">05 · Mente</p>
+        <p class="big">Meditación</p>
+        <p>Para no vivir en automático. Parar, respirar y decidir con la cabeza fría.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENCUESTA ============ -->
+<section class="poll">
+  <div class="wrap">
+    <p class="label rv">06 · Tu turno</p>
+    <h2 class="rv" style="margin-top:24px">¿Crees que<br><span class="red">lo conseguiré?</span></h2>
+    <div class="poll-btns rv d1">
+      <button class="vote yes" data-v="si">SÍ</button>
+      <button class="vote no" data-v="no">NO</button>
+    </div>
+    <div class="poll-res" id="pollRes" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ============ FINAL ============ -->
+<section class="final">
+  <div class="wrap">
+    <p class="label rv">Empieza el 17 de diciembre</p>
+    <h2 class="rv" style="margin-top:24px">No te lo<br><span class="red">pierdas.</span></h2>
+    <div class="hero-ctas rv d1">
+      <a class="btn btn-white mag" href="https://www.youtube.com/@DiegoTorresxx/videos" target="_blank" rel="noopener">Ver en YouTube <span class="arr">→</span></a>
+      <a class="btn btn-ghost mag" href="https://www.instagram.com/bydiegoxx_/" target="_blank" rel="noopener">Seguir en Instagram <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="label">Misión 20K · 17.12 → 17.02</span>
+    <span class="label">@bydiegoxx_ · @DiegoTorresxx</span>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   ACTUALIZA AQUÍ CADA VEZ QUE FACTURES ALGO
+   ========================================================= */
+const FACTURADO   = 0;              // euros facturados en total (sin puntos)
+const ACTUALIZADO = "6 dic 2026";   // fecha de la última actualización
+/* ========================================================= */
+
+const META  = 20000;
+const START = new Date(2026, 11, 17, 0, 0, 0);   // 17 dic 2026, 00:00
+const END   = new Date(2027, 1, 18, 0, 0, 0);    // fin del 17 feb 2027
+const DAY   = 864e5;
+const TOTAL = Math.round((END - START) / DAY);   // 63 días
+
+const $ = id => document.getElementById(id);
+const eur = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "€";
+const pad = n => String(n).padStart(2, "0");
+const dur = ms => {
+  ms = Math.max(0, ms);
+  const d = Math.floor(ms / DAY), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
+  return `${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
+};
+
+/* --- cuadrícula de días --- */
+const daysEl = $("days");
+const months = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+for (let i = 0; i < TOTAL; i++) {
+  const d = new Date(START.getTime() + i * DAY + 12 * 36e5);
+  const c = document.createElement("i");
+  c.title = `Día ${i + 1} · ${d.getDate()} ${months[d.getMonth()]}`;
+  daysEl.appendChild(c);
+}
+
+/* --- contador --- */
+const moneyPct = Math.min(1, FACTURADO / META);
+$("update").textContent = "Última actualización: " + ACTUALIZADO;
+$("left").textContent = eur(Math.max(0, META - FACTURADO));
+$("pct").textContent = (moneyPct * 100).toFixed(1).replace(".", ",") + "% conseguido";
+
+function tick() {
+  const now = new Date();
+  let dayIdx, timePct, status;
+  if (now < START) {
+    dayIdx = -1; timePct = 0;
+    $("clockLabel").textContent = "Empieza en";
+    $("clock").textContent = dur(START - now);
+    $("dayNum").textContent = `0 / ${TOTAL}`;
+    $("pace").textContent = eur((META - FACTURADO) / TOTAL) + "/día";
+    status = "Cuenta atrás. 0€ en la cuenta y 0 excusas.";
+  } else if (now < END) {
+    dayIdx = Math.floor((now - START) / DAY);
+    timePct = (now - START) / (END - START);
+    const daysLeft = TOTAL - dayIdx;
+    $("clockLabel").textContent = "Quedan";
+    $("clock").textContent = dur(END - now);
+    $("dayNum").textContent = `${dayIdx + 1} / ${TOTAL}`;
+    $("pace").textContent = FACTURADO >= META ? "¡Meta!" : eur((META - FACTURADO) / daysLeft) + "/día";
+    status = FACTURADO >= META ? "Meta conseguida. Y todavía queda tiempo."
+           : moneyPct >= timePct ? "Voy por delante del reloj." : "Voy por detrás del reloj. Toca apretar.";
+  } else {
+    dayIdx = TOTAL; timePct = 1;
+    $("clockLabel").textContent = "Misión";
+    $("clock").textContent = "Terminada";
+    $("dayNum").textContent = `${TOTAL} / ${TOTAL}`;
+    $("pace").textContent = "—";
+    status = FACTURADO >= META ? "Misión cumplida. Si lo crees, lo creas." : "Se acabó el tiempo. Resultado final: " + eur(FACTURADO) + ".";
+  }
+  $("status").innerHTML = '<span class="dot"></span>' + status;
+  $("timemark").style.left = (timePct * 100) + "%";
+  [...daysEl.children].forEach((c, i) => c.className = i < dayIdx ? "past" : i === dayIdx ? "today" : "");
+}
+tick(); setInterval(tick, 1000);
+
+/* cifra que sube al ver el contador */
+let counted = false;
+function countUp() {
+  if (counted) return; counted = true;
+  $("fill").style.width = Math.max(moneyPct * 100, 0) + "%";
+  const t0 = performance.now(), dTime = 1600;
+  (function f(t) {
+    const p = Math.min(1, (t - t0) / dTime), e = 1 - Math.pow(1 - p, 3);
+    $("money").textContent = Math.round(FACTURADO * e).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    if (p < 1) requestAnimationFrame(f);
+  })(t0);
+}
+
+/* --- creencias que se rompen --- */
+const BELIEFS = [
+  ["Necesito dinero para hacer dinero", "Empiezo con 0€. Mírame."],
+  ["No tengo tiempo", "Doble grado, familia, 5 entrenos… y 20K."],
+  ["Eso solo le pasa a otros", "Le pasa a quien lo cree y lo hace."],
+  ["Soy demasiado joven", "La edad no factura. La actitud sí."],
+  ["Necesito a alguien que me pague", "Prohibido trabajar para nadie."],
+  ["¿Y si fallo delante de todos?", "Prohibido rendirse. Fallar también se enseña."]
+];
+const bWrap = $("beliefs"); let broken = 0;
+BELIEFS.forEach(([a, b], i) => {
+  const el = document.createElement("button");
+  el.className = "belief";
+  el.setAttribute("aria-label", "Creencia: " + a);
+  el.innerHTML = `<span class="in"><span class="f"><span class="label">Creencia 0${i + 1}</span><p>${a}</p></span><span class="b"><span class="label">Rota</span><p>${b}</p></span></span>`;
+  el.addEventListener("click", () => {
+    const on = el.classList.toggle("on");
+    broken += on ? 1 : -1;
+    $("flipCount").textContent = `${broken}/${BELIEFS.length}`;
+    $("flipDone").innerHTML = broken === BELIEFS.length ? 'Ahora te toca a ti. <span style="color:var(--red)">Sigue la serie.</span>' : "";
+  });
+  bWrap.appendChild(el);
+});
+
+/* --- encuesta --- */
+const RES = {
+  si: ["Tú también lo crees.", "Entonces ya somos dos. Ven a verlo pasar día a día y dime en Instagram que estuviste aquí desde el principio."],
+  no: ["Perfecto. Guárdate esta respuesta.", "El 17 de febrero lo comprobamos juntos. Sígueme para ver si tenías razón… o no."]
+};
+function showVote(v) {
+  document.querySelectorAll(".vote").forEach(b => b.classList.toggle("sel", b.dataset.v === v));
+  $("pollRes").innerHTML = `<h3>${RES[v][0]}</h3><p>${RES[v][1]}</p>
+    <div class="hero-ctas" style="justify-content:center"><a class="btn btn-white" href="https://www.instagram.com/bydiegoxx_/" target="_blank" rel="noopener">Seguir la misión <span class="arr">→</span></a></div>`;
+}
+document.querySelectorAll(".vote").forEach(b => b.addEventListener("click", () => {
+  try { localStorage.setItem("mision20k_voto", b.dataset.v); } catch (e) {}
+  showVote(b.dataset.v);
+}));
+try { const v = localStorage.getItem("mision20k_voto"); if (v) showVote(v); } catch (e) {}
+
+/* --- apariciones al hacer scroll --- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); if (e.target.id === "contador") countUp(); io.unobserve(e.target); }
+}), { threshold: .15 });
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+/* --- barra de progreso de lectura y menú --- */
+addEventListener("scroll", () => {
+  const h = document.documentElement;
+  $("scrollbar").style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
+  $("nav").classList.toggle("solid", h.scrollTop > 40);
+}, { passive: true });
+
+/* --- botones magnéticos --- */
+if (matchMedia("(hover:hover)").matches) {
+  document.querySelectorAll(".mag").forEach(b => {
+    b.addEventListener("mousemove", e => {
+      const r = b.getBoundingClientRect();
+      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .15}px,${(e.clientY - r.top - r.height / 2) * .25}px)`;
+    });
+    b.addEventListener("mouseleave", () => b.style.transform = "");
+  });
+}
+</script>
+</body>
+</html>
